@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display), "Space Grotesk", sans-serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
+}
+
+:root {
+  --epic-obsidian: #05060d;
+  --epic-navy: #0a0f24;
+  --epic-surface: #0f1633;
+  --epic-surface-elevated: #161f45;
+  --epic-violet: #8b5cf6;
+  --epic-purple: #a855f7;
+  --epic-blue: #3b82f6;
+  --epic-cyan: #22d3ee;
+  --epic-magenta: #ec4899;
+  --epic-emerald: #10b981;
+  --epic-amber: #f59e0b;
+  --epic-crimson: #ef4444;
+  --epic-text-primary: #f4f7ff;
+  --epic-text-secondary: #a5b4d4;
+  --epic-border: rgba(139, 92, 246, 0.24);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  background-color: var(--epic-obsidian);
+  color-scheme: dark;
+}
+
+/* Custom Studio Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.65) rgba(10, 15, 36, 0.85);
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #080c1c;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b5cf6 0%, #3b82f6 55%, #06b6d4 100%);
+  border-radius: 999px;
+  border: 2px solid #080c1c;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a855f7 0%, #ec4899 50%, #22d3ee 100%);
+}
+
+/* Signature Atmospheric Backdrop */
+.epic-bg-aurora {
+  background-color: #05060d;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 15% -5%, rgba(139, 92, 246, 0.34), transparent 62%),
+    radial-gradient(ellipse 56% 42% at 86% 6%, rgba(37, 99, 235, 0.32), transparent 60%),
+    radial-gradient(ellipse 46% 36% at 54% 44%, rgba(236, 72, 153, 0.16), transparent 64%),
+    radial-gradient(ellipse 52% 40% at 12% 88%, rgba(6, 182, 212, 0.18), transparent 62%),
+    linear-gradient(180deg, #05060d 0%, #090e21 48%, #070b18 100%);
+}
+
+.epic-grid-overlay {
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Glassmorphism Surfaces */
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 27, 61, 0.72) 0%,
+    rgba(10, 15, 36, 0.84) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(139, 92, 246, 0.24);
+  box-shadow:
+    0 20px 50px rgba(2, 4, 15, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-hover {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 211, 238, 0.48);
+  box-shadow:
+    0 24px 60px rgba(8, 12, 34, 0.8),
+    0 0 30px rgba(139, 92, 246, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-panel {
+  background: rgba(12, 18, 42, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(99, 102, 241, 0.24);
+}
+
+/* Neon Gradient Text & Buttons */
+.text-epic-gradient {
+  background: linear-gradient(110deg, #ffffff 0%, #c4b5fd 32%, #38bdf8 66%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-epic-primary {
+  background: linear-gradient(120deg, #7c3aed 0%, #3b82f6 52%, #06b6d4 100%);
+  color: #ffffff;
+  box-shadow:
+    0 10px 30px rgba(124, 58, 237, 0.42),
+    0 0 20px rgba(6, 182, 212, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.btn-epic-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 14px 36px rgba(139, 92, 246, 0.54),
+    0 0 28px rgba(34, 211, 238, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-epic-primary:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+.btn-epic-secondary {
+  background: rgba(19, 27, 61, 0.72);
+  border: 1px solid rgba(139, 92, 246, 0.42);
+  color: #eef2ff;
+  backdrop-filter: blur(12px);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.btn-epic-secondary:hover {
+  background: rgba(34, 46, 98, 0.82);
+  border-color: rgba(34, 211, 238, 0.65);
+  transform: translateY(-1px);
+}
+
+/* Custom Range Sliders */
+input[type="range"].epic-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.38), rgba(34, 211, 238, 0.35));
+  outline: none;
+}
+
+input[type="range"].epic-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c084fc, #22d3ee);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+  cursor: pointer;
+}
+
+input[type="range"].epic-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c084fc, #22d3ee);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+  cursor: pointer;
+}
+
+/* Checkerboard for transparent PNG previews */
+.alpha-checkerboard {
+  background-color: #0b1024;
+  background-image:
+    linear-gradient(45deg, rgba(148, 163, 184, 0.14) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(148, 163, 184, 0.14) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(148, 163, 184, 0.14) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(148, 163, 184, 0.14) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3.2s ease-in-out infinite;
+}
