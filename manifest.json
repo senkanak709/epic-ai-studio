@@ -1,0 +1,54 @@
+{
+  "id": "/studio",
+  "name": "EPIC AI STUDIO – Free AI Video & Photo Studio",
+  "short_name": "EPIC AI STUDIO",
+  "description": "Free AI video creation, music-to-video, photo darkroom, Hindi/English/Odia voiceovers & multi-track video editor. No login required.",
+  "start_url": "/studio",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#05060D",
+  "theme_color": "#05060D",
+  "categories": ["photo", "video", "music", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/epic-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/epic-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Music to Video",
+      "short_name": "Music Video",
+      "url": "/studio/music-to-video",
+      "icons": [{ "src": "/icons/epic-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "AI Poster & Photo Studio",
+      "short_name": "Photo Studio",
+      "url": "/studio/poster-maker",
+      "icons": [{ "src": "/icons/epic-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Voiceover Studio",
+      "short_name": "Voiceover",
+      "url": "/studio/tts-voiceover",
+      "icons": [{ "src": "/icons/epic-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Video Timeline Editor",
+      "short_name": "Editor",
+      "url": "/studio/timeline-editor",
+      "icons": [{ "src": "/icons/epic-icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

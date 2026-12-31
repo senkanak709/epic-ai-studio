@@ -179,6 +179,13 @@ export function HomeShowcase() {
                   <Play className="w-4 h-4 text-cyan-400" />
                   <span>Explore AI Tools</span>
                 </a>
+                <Link
+                  href="/install"
+                  className="px-5 py-3.5 rounded-2xl text-sm font-semibold inline-flex items-center gap-2 bg-fuchsia-500/15 border border-fuchsia-400/40 text-fuchsia-100 hover:border-cyan-400/70 hover:text-white transition-all"
+                >
+                  <Smartphone className="w-4 h-4 text-cyan-300" />
+                  <span>Install on Mobile</span>
+                </Link>
               </div>
 
               {/* High-signal Studio Highlights */}
@@ -484,10 +491,19 @@ export function HomeShowcase() {
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
             From Idea to Export in 3 Simple Steps
           </h2>
-          <p className="text-sm sm:text-base text-[#A5B4D4]">
-            Built for beginners on phones and pro creators on desktops alike.
-          </p>
-        </div>
+            <p className="text-sm sm:text-base text-[#A5B4D4]">
+              Built for beginners on phones and pro creators on desktops alike.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/guide"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-fuchsia-500/15 border border-fuchsia-400/35 text-fuchsia-200 hover:border-cyan-400/60 hover:text-white transition-colors"
+              >
+                <span>Read Full Hinglish / हिन्दी / English Step-by-Step Guide</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[

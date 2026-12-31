@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Sparkles, FolderKanban, Cpu } from "lucide-react";
+import { Menu, X, Sparkles, FolderKanban, Cpu, Download, BookOpen } from "lucide-react";
 import { EpicLogo } from "./EpicLogo";
 
 const NAV_LINKS = [
@@ -86,10 +86,26 @@ export function Navbar() {
         </nav>
 
         {/* Right Actions */}
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2">
+          <Link
+            href="/guide"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#0F1633]/90 border border-fuchsia-400/30 text-[#E2D6FF] hover:border-cyan-400/60 hover:text-white transition-colors"
+            title="Step-by-step guide in Hinglish, Hindi & English"
+          >
+            <BookOpen className="w-3.5 h-3.5 text-fuchsia-400" />
+            <span>Guide</span>
+          </Link>
+          <Link
+            href="/install"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#0F1633]/90 border border-violet-400/35 text-[#D6E2FF] hover:border-cyan-400/60 hover:text-white transition-colors"
+            title="Download setup scripts & install EPIC AI STUDIO"
+          >
+            <Download className="w-3.5 h-3.5 text-cyan-400" />
+            <span>Install</span>
+          </Link>
           <Link
             href="/about#api-status"
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[#0F1633]/90 border border-blue-400/25 text-[#C6D5F5] hover:border-cyan-400/50 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#0F1633]/90 border border-blue-400/25 text-[#C6D5F5] hover:border-cyan-400/50 transition-colors"
             title="View live AI API provider status"
           >
             <Cpu className="w-3.5 h-3.5 text-cyan-400" />
@@ -97,7 +113,7 @@ export function Navbar() {
           </Link>
           <Link
             href="/studio"
-            className="btn-epic-primary px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2"
+            className="btn-epic-primary px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2"
           >
             <Sparkles className="w-4 h-4" />
             <span>Start Creating</span>
@@ -148,6 +164,22 @@ export function Navbar() {
             );
           })}
           <div className="pt-2 flex flex-col gap-2">
+            <Link
+              href="/guide"
+              onClick={() => setMobileOpen(false)}
+              className="btn-epic-secondary px-4 py-2.5 rounded-xl text-sm font-medium text-center inline-flex items-center justify-center gap-2"
+            >
+              <BookOpen className="w-4 h-4 text-fuchsia-400" />
+              <span>How to Use (Hinglish / हिन्दी)</span>
+            </Link>
+            <Link
+              href="/install"
+              onClick={() => setMobileOpen(false)}
+              className="btn-epic-secondary px-4 py-2.5 rounded-xl text-sm font-medium text-center inline-flex items-center justify-center gap-2"
+            >
+              <Download className="w-4 h-4 text-cyan-400" />
+              <span>Download &amp; Install App</span>
+            </Link>
             <Link
               href="/about#api-status"
               onClick={() => setMobileOpen(false)}

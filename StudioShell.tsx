@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   ChevronRight,
   RefreshCw,
+  BookOpen,
 } from "lucide-react";
 import {
   ALL_STUDIO_TOOLS,
@@ -164,6 +165,13 @@ export function StudioShell({ initialTool = "music-to-video" }: StudioShellProps
                 <RefreshCw className={`w-3.5 h-3.5 text-cyan-400 ${statusLoading ? "animate-spin" : ""}`} />
                 <span>Refresh APIs</span>
               </button>
+              <Link
+                href="/guide"
+                className="btn-epic-secondary px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-fuchsia-400" />
+                <span>How to Use</span>
+              </Link>
               <Link
                 href="/projects"
                 className="btn-epic-secondary px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5"

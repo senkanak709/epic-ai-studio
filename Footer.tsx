@@ -87,8 +87,18 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/guide" className="text-fuchsia-300 font-medium hover:text-white transition-colors">
+                  How to Use Guide (Hinglish / हिन्दी)
+                </Link>
+              </li>
+              <li>
+                <Link href="/install" className="text-cyan-300 font-medium hover:text-white transition-colors">
+                  Download &amp; Install Center
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="hover:text-cyan-300 transition-colors">
-                  About & Deployment Guide
+                  About &amp; Deployment Guide
                 </Link>
               </li>
               <li>

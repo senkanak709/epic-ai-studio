@@ -1,60 +1,84 @@
-import { z } from "zod";
-import { db } from "@/db";
-import { contactMessages } from "@/db/schema";
+import {
+  saveTemporaryUpload,
+  deleteTemporaryUpload,
+  cleanupExpiredUploads,
+} from "@/lib/server/temp-storage";
 import { checkRateLimit } from "@/lib/server/rate-limit";
 
 export const dynamic = "force-dynamic";
 
-const contactSchema = z.object({
-  name: z.string().min(2, "Please enter your name.").max(100),
-  email: z.string().email("Please enter a valid email address."),
-  topic: z.string().min(2).max(80).default("General Support"),
-  message: z.string().min(10, "Please enter at least 10 characters.").max(2000),
-});
-
 export async function POST(request: Request) {
-  const rate = await checkRateLimit(request, "contact-form", 10);
+  const rate = await checkRateLimit(request, "file-upload", 60);
   if (!rate.allowed) {
     return Response.json(
       {
         ok: false,
-        error: "Too many contact submissions. Please try again later.",
+        error: "Hourly upload limit reached. Please wait before uploading more temporary files.",
       },
       { status: 429 }
     );
   }
 
   try {
-    const body = await request.json();
-    const parsed = contactSchema.safeParse(body);
-    if (!parsed.success) {
+    const formData = await request.formData();
+    const file = formData.get("file");
+    const categoryParam = String(formData.get("category") || "any");
+
+    if (!(file instanceof File)) {
       return Response.json(
-        {
-          ok: false,
-          error: parsed.error.issues[0]?.message || "Please check your form entries.",
-        },
+        { ok: false, error: "No file provided in multipart form field 'file'." },
         { status: 400 }
       );
     }
 
-    const [inserted] = await db
-      .insert(contactMessages)
-      .values(parsed.data)
-      .returning({ id: contactMessages.id, createdAt: contactMessages.createdAt });
+    const allowedCategories: Array<"audio" | "image" | "video"> | undefined =
+      categoryParam === "audio" ||
+      categoryParam === "image" ||
+      categoryParam === "video"
+        ? [categoryParam]
+        : undefined;
+
+    const saved = await saveTemporaryUpload(file, allowedCategories);
 
     return Response.json({
       ok: true,
-      id: inserted.id,
-      message: "Message received! Our studio team will review your inquiry.",
-      createdAt: inserted.createdAt,
+      upload: {
+        id: saved.id,
+        originalName: saved.originalName,
+        mimeType: saved.mimeType,
+        sizeBytes: saved.sizeBytes,
+        category: saved.category,
+        expiresAt: saved.expiresAt,
+      },
     });
-  } catch {
+  } catch (err) {
     return Response.json(
       {
         ok: false,
-        error: "Could not save your message right now. Please try again shortly.",
+        error: err instanceof Error ? err.message : "Failed to store temporary upload.",
       },
-      { status: 500 }
+      { status: 400 }
     );
   }
+}
+
+export async function DELETE(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const id = searchParams.get("id");
+  if (!id) {
+    return Response.json(
+      { ok: false, error: "Missing upload id parameter." },
+      { status: 400 }
+    );
+  }
+
+  const deleted = await deleteTemporaryUpload(id);
+  await cleanupExpiredUploads();
+
+  return Response.json({
+    ok: deleted,
+    message: deleted
+      ? "Temporary file deleted immediately."
+      : "Temporary file not found or already expired.",
+  });
 }
